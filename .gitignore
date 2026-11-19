@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+venv/
+.venv/
+
+# Environment files
+.env
+!.env.example
+
+# Datasets
+datasets/
+dataset/
+
+# Model weights
+*.pt
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+
+# Build output
+dist/
