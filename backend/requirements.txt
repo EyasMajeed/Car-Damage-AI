@@ -1,1 +1,10 @@
-# Backend Python dependencies (FastAPI, Uvicorn, etc.).
+# Backend Python dependencies
+fastapi
+uvicorn[standard]
+python-multipart
+pillow
+python-dotenv
+
+# Testing
+pytest
+httpx
