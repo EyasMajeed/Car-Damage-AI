@@ -1,0 +1,64 @@
+# AI Plus Group 17 - Data Engineering pipeline configuration
+# Repair Cost Estimation for Car Damage (sedans only)
+
+project_root: /content/drive/MyDrive/SIC_AI_Plus_Group17
+package_dir: 03_Notebooks_and_Scripts/Data_Engineering_Package
+handover_root: 07_Dataset_Handover
+review_store: 07_Dataset_Handover/Sedan_Review_Decisions/Sedan_Review_Decisions.csv
+seed: 42
+
+historical_runs:
+  baseline: 20261114T215257Z
+  refinement: 20261114T225711Z
+  handover: 20261116T175625054244Z
+
+historical_inputs:
+  selection_manifest: 06_Reports_and_Licenses/Data_Pipeline_Runs/20261114T215257Z/selection_manifest.csv
+  image_inventory: 06_Reports_and_Licenses/Data_Pipeline_Runs/20261114T215257Z/image_inventory.csv
+  damage_split_provenance: 07_Dataset_Handover/20261116T175625054244Z/Manifests/Damage_Baseline_split_provenance.csv
+  parts_split_provenance: 07_Dataset_Handover/20261116T175625054244Z/Manifests/Parts_Baseline_split_provenance.csv
+  body_type_screening: 07_Dataset_Handover/20261116T175625054244Z/EDA_and_Quality/body_type_screening_reused_REVIEW_ONLY.csv
+  damage_candidate_zip: 02_Preprocessed_Data/Data_Pipeline_Runs/20261114T215257Z/CarDD_Damage_Candidate.zip
+  parts_candidate_zip: 02_Preprocessed_Data/Data_Pipeline_Runs/20261114T215257Z/Primary_Parts_Candidate.zip
+
+damage_classes: [dent, scratch, crack, glass_shatter, lamp_broken, tire_flat]
+parts_classes: [rear_bumper, rear_door, rear_windshield, taillight, front_bumper, front_door,
+                windshield, headlight, hood, mirror, tailgate, trunk, wheel]
+
+execution:
+  audit_mode: full            # full | sample (sample runs are labelled as such in every output)
+  sample_per_source: 64
+  workers: 8
+  hash_archives: true
+  crc_test: true
+  min_free_disk_gb: 20
+  copy_archives_locally: false
+
+quality:
+  min_side_px: 160
+  blur_laplacian_var: 50
+  phash_max_distance: 6
+
+preprocessing:
+  image_size: 640             # letterbox size for derived training copies; originals untouched
+  letterbox_fill: [114, 114, 114]
+  keep_originals_immutable: true
+
+augmentation_train_only:
+  brightness_contrast: 0.15
+  gaussian_noise_std: 0.01
+  blur_max_kernel: 3
+  scale_range: [0.9, 1.1]
+  translate_fraction: 0.05
+  horizontal_flip: 0.5        # side tokens (left/right) are swapped; baseline classes carry no side
+  crop_min_retained_area: 0.6 # instances below this retained fraction are flagged as truncated
+
+balancing:
+  method: capped_repeat
+  max_extra_exposures: 1200
+  repeat_cap_per_photo: 3
+
+saudi_holdout:
+  requirement_damaged_range: [100, 200]
+  earlier_allocation_damaged: 90
+  earlier_allocation_clean: 30

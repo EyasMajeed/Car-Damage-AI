@@ -1,0 +1,17 @@
+preprocessing:
+  image_size: 640
+  letterbox_fill:
+  - 114
+  - 114
+  - 114
+  keep_originals_immutable: true
+augmentation_train_only:
+  brightness_contrast: 0.15
+  gaussian_noise_std: 0.01
+  blur_max_kernel: 3
+  scale_range:
+  - 0.9
+  - 1.1
+  translate_fraction: 0.05
+  horizontal_flip: 0.5
+  crop_min_retained_area: 0.6
