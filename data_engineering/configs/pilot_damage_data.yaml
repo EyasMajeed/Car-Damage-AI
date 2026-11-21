@@ -1,0 +1,12 @@
+path: .
+train: images/test
+val: images/test
+test: images/test
+nc: 6
+names:
+  0: dent
+  1: scratch
+  2: crack
+  3: glass_shatter
+  4: lamp_broken
+  5: tire_flat

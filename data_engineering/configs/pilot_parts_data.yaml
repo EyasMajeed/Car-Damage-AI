@@ -1,0 +1,19 @@
+path: .
+train: images/test
+val: images/test
+test: images/test
+nc: 13
+names:
+  0: rear_bumper
+  1: rear_door
+  2: rear_windshield
+  3: taillight
+  4: front_bumper
+  5: front_door
+  6: windshield
+  7: headlight
+  8: hood
+  9: mirror
+  10: tailgate
+  11: trunk
+  12: wheel

@@ -1,0 +1,9 @@
+﻿# Data stays on the team Drive, never in git
+*.zip
+*.npz
+*.jpg
+*.jpeg
+*.pt
+data/
+__pycache__/
+.pytest_cache/
