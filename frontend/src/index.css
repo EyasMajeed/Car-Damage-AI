@@ -1,1 +1,538 @@
-/* Global styles: Tailwind directives and base styling. */
+/* Global styles: Tailwind, design tokens, and the condition-report form language. */
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Readex Pro Variable", "Segoe UI", system-ui, sans-serif;
+
+  /* 60-30-10: cool paper ground (60), deep navy (30), amber (10). Damage red is the 4th, for damage only. */
+
+  /* 60: the ground and the white sheets that sit on it */
+  --color-ground: #f2f5f9;
+  --color-paper: #ffffff;
+  --color-rule: #cbd5e0;       /* hairlines between fields */
+  --color-field: #e7edf4;      /* empty form field / undamaged panel */
+
+  /* 30: deep navy, both as surfaces (header, bands, photo stage, footer) and as text */
+  --color-ink: #17324d;        /* 12:1 on paper */
+  --color-ink-2: #46586d;      /* secondary text, 7:1 on paper */
+  --color-ink-3: #5a697b;      /* captions, 5.3:1 on paper, 4.9:1 on ground */
+  --color-navy-line: #2c4a69;  /* rules and hovers on navy */
+  --color-on-navy: #ffffff;
+  --color-on-navy-2: #b8c6d6;  /* secondary text on navy, 7.6:1 */
+
+  /* Damage red: only for damage on the car, flagged uncertainty and errors */
+  --color-mark: #e4572e;
+  --color-mark-ink: #b83a16;   /* red used as text, 5.6:1 on paper */
+  --color-mark-wash: #fdeee9;
+
+  /* 10: amber, the user's pen: actions, selection, focus. Navy text on amber is 6.9:1. */
+  --color-pen: #f2a900;
+  --color-pen-dark: #db9900;   /* hover */
+  --color-pen-ink: #845b00;    /* amber as text or stroke on light grounds, 5.6:1 */
+  --color-pen-wash: #fff3d1;   /* selected row, explored panel */
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-ground);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scrollbar-color: var(--color-rule) var(--color-ground);
+  }
+
+  body {
+    min-height: 100dvh;
+    font-family: var(--font-sans);
+    font-feature-settings: "tnum" 1;
+  }
+
+  ::selection {
+    background: var(--color-pen-wash);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-pen-ink);
+    outline-offset: 2px;
+  }
+
+  /* On navy surfaces the bright amber is the visible one. */
+  .on-navy :focus-visible {
+    outline-color: var(--color-pen);
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+
+  input {
+    caret-color: var(--color-pen-ink);
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  /* A boxed form field: hairline frame, tiny caption in the top start corner. */
+  .field {
+    position: relative;
+    border: 1px solid var(--color-rule);
+    background: var(--color-paper);
+    padding: 1.5rem 0.75rem 0.625rem;
+  }
+
+  .caption {
+    position: absolute;
+    inset-block-start: 0.45rem;
+    inset-inline-start: 0.75rem;
+    font-size: 0.6875rem;
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ink-3);
+  }
+
+  :lang(ar) .caption {
+    letter-spacing: 0;
+    font-size: 0.75rem;
+  }
+
+  /* Ruled sheet edge: the double rule at the top of a printed report. */
+  .sheet-rule {
+    border-block-start: 3px double var(--color-ink);
+  }
+
+  .on-navy .sheet-rule {
+    border-color: var(--color-pen);
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3.25rem;
+    padding-inline: 1.5rem;
+    background: var(--color-pen);
+    color: var(--color-ink);
+    font-weight: 600;
+    font-size: 1.0625rem;
+    transition: background-color 160ms var(--ease-out-expo);
+  }
+
+  .btn-primary:hover {
+    background: var(--color-pen-dark);
+  }
+
+  .btn-primary:active:not(:disabled),
+  .btn-secondary:active {
+    scale: 0.985;
+  }
+
+  /* The arrow leans toward where the button goes; the button itself stays still. */
+  .btn-arrow {
+    transition: translate 220ms var(--ease-out-expo);
+  }
+
+  .btn-primary:hover .btn-arrow {
+    translate: 3px 0;
+  }
+
+  [dir='rtl'] .btn-primary:hover .btn-arrow {
+    translate: -3px 0;
+  }
+
+  .btn-primary:disabled {
+    background: var(--color-field);
+    color: var(--color-ink-3);
+    cursor: not-allowed;
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding-inline: 1.25rem;
+    border: 1px solid var(--color-ink);
+    color: var(--color-ink);
+    font-weight: 500;
+    transition: background-color 160ms var(--ease-out-expo);
+  }
+
+  .btn-secondary:hover {
+    background: var(--color-field);
+  }
+
+  .on-navy .btn-secondary {
+    border-color: var(--color-on-navy-2);
+    color: var(--color-on-navy);
+  }
+
+  .on-navy .btn-secondary:hover {
+    background: var(--color-navy-line);
+  }
+
+  .link-pen {
+    color: var(--color-pen-ink);
+    text-decoration: underline;
+  }
+
+  /* Before/after photo compare: a transparent range input sits over the photos and drives --pos. */
+  .compare-range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    touch-action: pan-y;
+  }
+
+  .compare-handle {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: var(--pos);
+    width: 2px;
+    margin-inline-start: -1px;
+    background: var(--color-paper);
+    pointer-events: none;
+  }
+
+  .compare-grip {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    background: var(--color-paper);
+    border: 1px solid var(--color-ink);
+    color: var(--color-ink);
+    transition: background-color 160ms var(--ease-out-expo), color 160ms var(--ease-out-expo);
+  }
+
+  .compare:hover .compare-grip,
+  .compare-range:focus-visible ~ .compare-handle .compare-grip {
+    background: var(--color-pen);
+    border-color: var(--color-pen);
+    color: var(--color-ink);
+  }
+
+  .compare-range:focus-visible ~ .compare-handle {
+    background: var(--color-pen);
+  }
+
+  /* Hatching for findings that need a human check. */
+  .hatch {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      var(--color-mark-wash) 0 6px,
+      var(--color-paper) 6px 12px
+    );
+  }
+}
+
+/* --- Motion ------------------------------------------------------------- */
+
+/* Signature: damaged panels are marked on the outline one by one. */
+@keyframes panel-mark {
+  from { fill: var(--color-field); }
+  to { fill: var(--color-mark); }
+}
+
+@keyframes marker-in {
+  from { transform: scale(0.4); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Loading: the outline is drawn like a pen tracing the form. */
+@keyframes trace-loop {
+  0% { stroke-dashoffset: 1; }
+  60%, 100% { stroke-dashoffset: 0; }
+}
+
+/* Home: the pen draws the outline once, then the damage is filled in. */
+@keyframes pen-draw {
+  0% { stroke-dashoffset: 1; fill-opacity: 0; }
+  65% { fill-opacity: 0; }
+  100% { stroke-dashoffset: 0; fill-opacity: 1; }
+}
+
+/* A field's value being written in (part inspector, copy confirmation). */
+@keyframes ink-in {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: none; }
+}
+
+.ink-in {
+  animation: ink-in 220ms var(--ease-out-expo) backwards; /* backwards: never overrides a later opacity state */
+}
+
+/* Starts visible: content is never hidden waiting for an animation. */
+@keyframes rise {
+  from { opacity: 0.55; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.animate-rise {
+  animation: rise 420ms var(--ease-out-expo) both;
+}
+
+/* --- Blueprint hero ------------------------------------------------------ */
+/* --p (0..1) is the scroll progress through the hero, set by BlueprintHero.jsx once per frame. */
+
+.bp-grid {
+  /* Engineering paper: 20-unit minor and 100-unit major lines. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cpath d='M20 0V100M40 0V100M60 0V100M80 0V100M0 20H100M0 40H100M0 60H100M0 80H100' fill='none' stroke='%23B8C6D6' stroke-opacity='.07'/%3E%3Cpath d='M100 0V100M0 100H100' fill='none' stroke='%23B8C6D6' stroke-opacity='.18'/%3E%3C/svg%3E");
+  background-size: 100px 100px;
+  background-position: center top;
+}
+
+.bp-hero svg text {
+  font-family: var(--font-sans);
+}
+
+/* Pen line, drawn by the scroll (--t of its part); a faint offset second pass makes it read hand-drawn. */
+.sk {
+  fill: none;
+  stroke: var(--color-on-navy);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--t));
+  /* Round caps would leave a dot where an undrawn line starts. */
+  opacity: clamp(0, var(--t) * 40, 1);
+}
+
+.sk-ghost {
+  fill: none;
+  stroke: var(--color-on-navy-2);
+  stroke-opacity: 0.35;
+  stroke-width: 1;
+  transform: translate(1.4px, 1px);
+  opacity: var(--t);
+}
+
+/* Opening frame: the logo, centred on the car's body (180, 381), stretches to the body's size
+   (212 x 690 units) and fades as the pen draws the real outline underneath. */
+.bp-logo {
+  --lm: clamp(0, (var(--p) - 0.03) / 0.16, 1);
+  transform: translate(180px, 381px) scale(calc(6.5 + 6 * var(--lm)), calc(6.5 + 17.3 * var(--lm))) translate(-10px, -16px);
+  opacity: calc(1 - var(--lm));
+}
+
+.bp-logo-panels {
+  opacity: clamp(0, 1 - var(--lm) * 3, 1);
+}
+
+/* Cover text under the logo: leaves as soon as the pen starts. */
+.bp-intro {
+  opacity: clamp(0, 1 - var(--p) * 18, 1);
+  transform: translateY(calc(var(--p) * -160px));
+}
+
+[data-intro='0'] .bp-intro,
+[data-intro='1'] .bp-notes {
+  pointer-events: none;
+}
+
+/* Desktop: the sheet opens centred on the cover, then slides aside for the NOTES box.
+   Its start inset (container edge + 23rem) is mirrored here: shifting back by half of it re-centres the cover. */
+@media (width >= 64rem) {
+  .bp-sheet {
+    --inset: calc(max(1.5rem, (100vw - 72rem) / 2 + 1.5rem) + 23rem);
+    --shift: calc(var(--inset) / -2);
+    translate: calc((1 - clamp(0, var(--p) / 0.05, 1)) * var(--shift)) 0;
+  }
+
+  [dir='rtl'] .bp-sheet {
+    --shift: calc(var(--inset) / 2);
+  }
+}
+
+/* The NOTES box takes over from the cover. */
+.bp-notes {
+  opacity: clamp(0, (var(--p) - 0.04) / 0.05, 1);
+}
+
+/* Note numbers: amber while their note is current, outlined once done, faint before. */
+.bp-dot {
+  --on: clamp(0, min((var(--p) - var(--a)) / 0.02, (var(--b) - var(--p)) / 0.02), 1);
+  --done: clamp(0, (var(--p) - var(--b)) / 0.02, 1);
+  background: color-mix(in srgb, var(--color-pen) calc(var(--on) * 100%), transparent);
+  color: color-mix(in srgb, var(--color-ink) calc(var(--on) * 100%), var(--color-on-navy-2));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-on-navy-2) calc((0.35 + var(--done) * 0.65) * 100%), transparent);
+}
+
+/* Each part flies home from its exploded offset over 0.16 of the scroll, easing out (cubic). */
+.bp-part {
+  --t: clamp(0, (var(--p) - var(--s)) / 0.16, 1);
+  --e: calc(1 - (1 - var(--t)) * (1 - var(--t)) * (1 - var(--t)));
+  transform: translate(calc(var(--dx) * (1 - var(--e)) * 1px), calc(var(--dy) * (1 - var(--e)) * 1px));
+  opacity: calc(0.5 + 0.5 * var(--e));
+  will-change: transform;
+}
+
+/* The part itself also turns as it flies in; its callout stays level. */
+.bp-turn {
+  transform: rotate(calc(var(--r) * (1 - var(--e)) * 1deg));
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* A callout appears as its part starts being drawn and clears once the part is home. */
+.bp-callout {
+  opacity: clamp(0, min(var(--t) * 5, (1 - var(--t)) * 2.5), 1);
+}
+
+.bp-callout path {
+  fill: none;
+  stroke: var(--color-on-navy-2);
+  stroke-width: 1;
+}
+
+.bp-callout circle {
+  fill: var(--color-pen);
+}
+
+.bp-callout text {
+  fill: var(--color-on-navy);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+:lang(ar) .bp-callout text {
+  letter-spacing: 0;
+  font-size: 15px;
+}
+
+.bp-construct {
+  opacity: clamp(0, (var(--p) - 0.12) / 0.1, 1);
+}
+
+.bp-construct path {
+  fill: none;
+  stroke: var(--color-on-navy-2);
+  stroke-opacity: 0.45;
+  stroke-width: 1;
+}
+
+/* Note 2: each damage mark appears in turn once the car is whole. */
+.bp-mark {
+  opacity: clamp(0, (var(--p) - var(--m)) / 0.04, 1);
+}
+
+/* Note 3: the report is written onto the sheet, one annotation per mark. */
+.bp-note {
+  --v: clamp(0, (var(--p) - var(--m)) / 0.05, 1);
+}
+
+.bp-note path {
+  fill: none;
+  stroke: var(--color-pen);
+  stroke-width: 1.25;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--v));
+  opacity: clamp(0, var(--v) * 40, 1);
+}
+
+.bp-note text {
+  opacity: clamp(0, (var(--v) - 0.5) * 2, 1);
+}
+
+.bp-note-head {
+  fill: var(--color-on-navy);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.bp-note-sub {
+  fill: var(--color-on-navy-2);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+.bp-note-check {
+  fill: var(--color-mark);
+  font-weight: 600;
+}
+
+:lang(ar) .bp-note text {
+  letter-spacing: 0;
+  font-size: 14px;
+}
+
+.bp-titleblock {
+  opacity: clamp(0, (var(--p) - 0.12) / 0.1, 1);
+}
+
+.bp-titleblock rect,
+.bp-titleblock path {
+  fill: none;
+  stroke: var(--color-on-navy-2);
+  stroke-opacity: 0.6;
+}
+
+.bp-titleblock text {
+  fill: var(--color-on-navy-2);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+/* The story under the drawing: each step owns a slice [--a, --b] of the scroll. */
+.bp-step {
+  --v: clamp(0, min((var(--p) - var(--a)) / 0.04, (var(--b) - var(--p)) / 0.04), 1);
+  opacity: var(--v);
+  transform: translateY(calc((1 - var(--v)) * 10px));
+}
+
+
+/* Page changes: a quick cross-fade, and the photo carries over from Upload to Results. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+  animation-timing-function: var(--ease-out-expo);
+}
+
+::view-transition-group(report-photo) {
+  animation-duration: 420ms;
+  animation-timing-function: var(--ease-out-expo);
+}
+
+/* Printing / saving as PDF gives a clean paper report. */
+@media print {
+  @page { margin: 14mm; }
+  html { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .print-hide { display: none !important; }
+  .field, figure, li { break-inside: avoid; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
