@@ -1,0 +1,30 @@
+part_group,damage_type,severity,action,min_price_sar,max_price_sar,source,url,date,notes
+bumper,"dent, scratch, crack",minor,repair,800,800,Sama Car Center,https://samacarcenter.com/site/,2026-11-28,"Light damage, no replacement. Front and rear bumper have the same price"
+bumper,"dent, scratch, crack",moderate,repair,950,950,Sama Car Center,https://samacarcenter.com/site/,2026-11-28,"Major damage, no replacement. Front and rear bumper have the same price"
+bumper,"dent, scratch, crack",severe,replace,700,700,Sama Car Center,https://samacarcenter.com/site/,2026-11-28,Replace and paint. Labour only (the column is titled أجور استبدال + دهان القطعة): add the part price from the Part Prices tab. Front and rear bumper have the same price
+door,"dent, scratch, crack",minor,repair,850,850,Sama Car Center,https://samacarcenter.com/site/,2026-11-28,"Light damage, no replacement. Front and rear doors have the same price"
+door,"dent, scratch, crack",moderate,repair,1000,1000,Sama Car Center,https://samacarcenter.com/site/,2026-11-28,"Major damage, no replacement. Front and rear doors have the same price"
+door,"dent, scratch, crack",severe,replace,700,700,Sama Car Center,https://samacarcenter.com/site/,2026-11-28,Replace and paint. Labour only (the column is titled أجور استبدال + دهان القطعة): add the part price from the Part Prices tab. Front and rear doors have the same price
+hood,"dent, scratch, crack",minor,repair,1200,1200,Sama Car Center,https://samacarcenter.com/site/,2026-11-28,"Light damage, no replacement."
+hood,"dent, scratch, crack",moderate,repair,1350,1350,Sama Car Center,https://samacarcenter.com/site/,2026-11-28,"Major damage, no replacement."
+hood,"dent, scratch, crack",severe,replace,1000,1000,Sama Car Center,https://samacarcenter.com/site/,2026-11-28,Replace and paint. Labour only (the column is titled أجور استبدال + دهان القطعة): add the part price from the Part Prices tab.
+trunk,"dent, scratch, crack",minor,repair,800,800,Sama Car Center,https://samacarcenter.com/site/,2026-11-28,"Light damage, no replacement. Trunk lid"
+trunk,"dent, scratch, crack",moderate,repair,950,950,Sama Car Center,https://samacarcenter.com/site/,2026-11-28,"Major damage, no replacement. Trunk lid"
+trunk,"dent, scratch, crack",severe,replace,650,650,Sama Car Center,https://samacarcenter.com/site/,2026-11-28,Replace and paint. Labour only (the column is titled أجور استبدال + دهان القطعة): add the part price from the Part Prices tab. Trunk lid
+fender,"dent, scratch, crack",minor,repair,550,550,Sama Car Center,https://samacarcenter.com/site/,2026-11-28,"Light damage, no replacement. Front fender, left and right have the same price"
+fender,"dent, scratch, crack",moderate,repair,700,700,Sama Car Center,https://samacarcenter.com/site/,2026-11-28,"Major damage, no replacement. Front fender, left and right have the same price"
+fender,"dent, scratch, crack",severe,replace,450,450,Sama Car Center,https://samacarcenter.com/site/,2026-11-28,"Replace and paint. Labour only (the column is titled أجور استبدال + دهان القطعة): add the part price from the Part Prices tab. Front fender, left and right have the same price"
+quarter_panel,"dent, scratch, crack",minor,repair,1500,1500,Sama Car Center,https://samacarcenter.com/site/,2026-11-28,"Light damage, no replacement. Rear quarter panel"
+quarter_panel,"dent, scratch, crack",moderate,repair,1650,1650,Sama Car Center,https://samacarcenter.com/site/,2026-11-28,"Major damage, no replacement. Rear quarter panel"
+quarter_panel,"dent, scratch, crack",severe,replace,1200,1200,Sama Car Center,https://samacarcenter.com/site/,2026-11-28,Replace and paint. Labour only (the column is titled أجور استبدال + دهان القطعة): add the part price from the Part Prices tab. Rear quarter panel
+roof,"dent, scratch, crack",minor,repair,1450,1450,Sama Car Center,https://samacarcenter.com/site/,2026-11-28,"Light damage, no replacement."
+roof,"dent, scratch, crack",moderate,repair,1600,1600,Sama Car Center,https://samacarcenter.com/site/,2026-11-28,"Major damage, no replacement."
+roof,"dent, scratch, crack",severe,replace,1200,1200,Sama Car Center,https://samacarcenter.com/site/,2026-11-28,Replace and paint. Labour only (the column is titled أجور استبدال + دهان القطعة): add the part price from the Part Prices tab.
+windshield,crack,minor,repair,180,180,Repair2Care,https://repair2care.com/en_sa/prices/,2026-11-28,Windshield crack up to 15 cm
+generic,scratch,any,repair,1000,1000,Repair2Care,https://repair2care.com/en_sa/prices/,2026-11-28,"Paint scratch up to 30 x 20 cm on one panel, no panel beating"
+generic,crack,any,repair,700,700,Repair2Care,https://repair2care.com/en_sa/prices/,2026-11-28,Broken exterior plastic up to 10 x 10 cm
+wheel,any,any,repair,660,660,Repair2Care,https://repair2care.com/en_sa/prices/,2026-11-28,"Painted alloy wheel repair, starting price"
+generic,"dent, scratch, crack",minor,repair,550,1500,Derived from Sama Car Center,https://samacarcenter.com/site/,2026-11-28,Fallback for parts with no price of their own: lowest and highest Sama price for this severity
+generic,"dent, scratch, crack",moderate,repair,700,1650,Derived from Sama Car Center,https://samacarcenter.com/site/,2026-11-28,Fallback for parts with no price of their own: lowest and highest Sama price for this severity
+generic,"dent, scratch, crack",severe,replace,450,1200,Derived from Sama Car Center,https://samacarcenter.com/site/,2026-11-28,Fallback for parts with no price of their own: lowest and highest Sama price for this severity
+wheel,tire_flat,any,replace,494.5,641.24,KafaratPlus,https://kafaratplus.com/en/product/PCR-SUV-Tires/KUMHO-215-55R17-94V-M-S-TA31-L-H3,2026-11-28,"New 215/55R17 tire (Camry size), Kumho to Pirelli. Higher price: https://kafaratplus.com/en/product/PCR-SUV-Tires/Pirelli-215-55R17-94V-PRAS. VAT not stated. Puncture repair price not found."
