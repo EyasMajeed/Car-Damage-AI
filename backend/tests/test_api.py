@@ -45,8 +45,9 @@ def test_analyze_and_get_image(client):
     assert body["image_url"] == f"/api/results/{body['id']}/image"
     assert isinstance(body["processing_ms"], int)
     for d in body["damages"]:
-        assert set(d) == {"type", "part", "confidence", "area_percent", "needs_inspection"}
+        assert {"type", "part", "confidence", "area_percent", "needs_inspection"} <= set(d)
         assert d["confidence"] >= 0.25
+    assert "costs" in body and "total_min_sar" in body
 
     img = client.get(body["image_url"])
     assert img.status_code == 200
@@ -109,3 +110,37 @@ def test_old_files_are_deleted(client, tmp_path):
     routes.cleanup_expired_files()
     assert not any(tmp_path.iterdir())
     assert client.get(body["image_url"]).status_code == 404
+
+
+def fake_detection(damage_id, part_id, part, kind, percent, conf=0.9):
+    return {"damage_id": damage_id, "part_id": part_id, "type": kind, "part": part,
+            "confidence": conf, "area_percent": 1.0, "unique_affected_percent": percent,
+            "affected_part_percent": percent, "box": [0, 0, 1, 1], "polygon": [], "part_polygon": []}
+
+
+def test_each_part_is_priced_once():
+    damages = ai_service.apply_confidence_rule([
+        fake_detection(1, 1, "front_bumper", "dent", 12),
+        fake_detection(2, 1, "front_bumper", "scratch", 12),
+        fake_detection(3, 2, "hood", "scratch", 10),
+    ])
+    costs = ai_service.estimate_costs(damages)
+    assert sorted(c["part"] for c in costs) == ["front_bumper", "hood"]
+    bumper = next(c for c in costs if c["part"] == "front_bumper")
+    assert bumper["damage_ids"] == [1, 2]
+    assert ai_service.cost_totals(costs) == (sum(c["min_sar"] for c in costs), sum(c["max_sar"] for c in costs))
+
+
+def test_unknown_part_is_not_priced():
+    damages = ai_service.apply_confidence_rule([fake_detection(1, None, "unknown", "dent", None)])
+    assert ai_service.estimate_costs(damages) == []
+    assert ai_service.cost_totals([]) == (None, None)
+
+
+def test_costs_in_api_response(client, monkeypatch):
+    monkeypatch.setattr(ai_service, "run_inference",
+                        lambda image: [fake_detection(1, 1, "front_bumper", "dent", 12)])
+    body = upload(client, make_image()).json()
+    assert body["costs"][0]["part"] == "front_bumper"
+    assert body["costs"][0]["severity"] == "minor"
+    assert body["total_min_sar"] == body["costs"][0]["min_sar"]

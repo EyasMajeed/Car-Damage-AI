@@ -78,7 +78,8 @@ async def analyze(file: UploadFile):
     start = time.perf_counter()
     data, image, extension = await read_and_validate(file)
 
-    damages, warnings, annotated = ai_service.analyze_image(image)
+    damages, warnings, annotated, costs = ai_service.analyze_image(image)
+    total_min, total_max = ai_service.cost_totals(costs)
 
     result_id = str(uuid.uuid4())
     (STORAGE_DIR / f"{result_id}_original{extension}").write_bytes(data)
@@ -91,6 +92,9 @@ async def analyze(file: UploadFile):
         processing_ms=int((time.perf_counter() - start) * 1000),
         warnings=warnings,
         damages=damages,
+        costs=costs,
+        total_min_sar=total_min,
+        total_max_sar=total_max,
     )
 
 

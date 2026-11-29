@@ -60,9 +60,7 @@ class Damage(BaseModel):
 
     type: DamageType
     part: PartName
-    damage_id: int | None = None
-    part_id: int | None = None
-    
+
     # Unique damage and car part identifiers
     damage_id: int | None = None
     part_id: int | None = None
@@ -89,7 +87,38 @@ class Damage(BaseModel):
     unique_affected_percent: float | None = None
 
 # ==========================================
-# 4. API RESPONSE
+# 4. REPAIR COST (one per damaged part)
+# ==========================================
+
+class CostSource(BaseModel):
+
+    source: str
+    url: str = ""
+    car: str | None = None
+
+
+class PartCost(BaseModel):
+
+    part_id: int
+    part: PartName
+    damage_type: DamageType
+    damaged_percent: float
+    damage_ids: list[int]
+    needs_inspection: bool
+
+    severity: Literal["minor", "moderate", "severe"]
+    action: str
+
+    # None when no price was found
+    min_sar: float | None = None
+    max_sar: float | None = None
+
+    sources: list[CostSource] = []
+    note: str = ""
+
+
+# ==========================================
+# 5. API RESPONSE
 # ==========================================
 
 class AnalysisResponse(BaseModel):
@@ -100,3 +129,7 @@ class AnalysisResponse(BaseModel):
     processing_ms: int
     warnings: list[str]
     damages: list[Damage]
+
+    costs: list[PartCost] = []
+    total_min_sar: float | None = None
+    total_max_sar: float | None = None

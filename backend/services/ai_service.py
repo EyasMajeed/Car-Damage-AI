@@ -19,6 +19,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from AI.ai_inference import run_inference
+from cost.cost import estimate
 
 load_dotenv()
 
@@ -237,16 +238,92 @@ def draw_annotations(
 
 
 # ==========================================
-# 5. MAIN BACKEND ANALYSIS
+# 5. REPAIR COST ESTIMATE
+# ==========================================
+
+def estimate_costs(damages: list[dict]) -> list[dict]:
+    """One estimate per damaged part, so a part is never charged twice.
+
+    A damage that touches two parts appears once per part, and a part can
+    have several damages. For each part we use the total damaged share of
+    that part (unique_affected_percent) and keep the damage type that gives
+    the highest estimate, because one repair covers the whole part.
+    """
+
+    by_part = {}
+
+    for damage in damages:
+
+        if damage["part"] == "unknown" or damage.get("part_id") is None:
+            continue
+
+        by_part.setdefault(damage["part_id"], []).append(damage)
+
+    costs = []
+
+    for part_id, group in by_part.items():
+
+        part = group[0]["part"]
+
+        percent = group[0].get("unique_affected_percent")
+
+        if percent is None:
+            percent = max(d.get("affected_part_percent") or 0 for d in group)
+
+        best = None
+
+        for damage_type in sorted({d["type"] for d in group}):
+
+            result = estimate(part, damage_type, percent)
+            rank = (result["max_sar"] is not None, result["max_sar"] or 0)
+
+            if best is None or rank > best[0]:
+                best = (rank, damage_type, result)
+
+        _, damage_type, result = best
+
+        costs.append({
+            "part_id": part_id,
+            "part": part,
+            "damage_type": damage_type,
+            "damaged_percent": round(percent, 2),
+            "damage_ids": sorted({d["damage_id"] for d in group}),
+            "needs_inspection": any(d["needs_inspection"] for d in group),
+            **result,
+        })
+
+    costs.sort(key=lambda c: c["max_sar"] or 0, reverse=True)
+
+    return costs
+
+
+def cost_totals(costs: list[dict]) -> tuple[float | None, float | None]:
+    """Sum of the priced parts. None when nothing could be priced."""
+
+    priced = [c for c in costs if c["min_sar"] is not None]
+
+    if not priced:
+        return None, None
+
+    return (
+        round(sum(c["min_sar"] for c in priced), 2),
+        round(sum(c["max_sar"] for c in priced), 2),
+    )
+
+
+# ==========================================
+# 6. MAIN BACKEND ANALYSIS
 # ==========================================
 
 def analyze_image(
     image: Image.Image
-) -> tuple[list[dict], list[str], Image.Image]:
+) -> tuple[list[dict], list[str], Image.Image, list[dict]]:
 
     detections = run_inference(image)
 
     damages = apply_confidence_rule(detections)
+
+    costs = estimate_costs(damages)
 
     warnings = []
 
@@ -259,6 +336,12 @@ def analyze_image(
             "Some detections require manual inspection."
         )
 
+    if any(c["min_sar"] is None for c in costs):
+
+        warnings.append(
+            "Some parts could not be priced and are not in the total."
+        )
+
     annotated = draw_annotations(image, damages)
 
-    return damages, warnings, annotated
+    return damages, warnings, annotated, costs

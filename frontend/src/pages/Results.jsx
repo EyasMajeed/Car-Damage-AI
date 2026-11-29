@@ -9,6 +9,7 @@ import {
   FilePlus2,
   ImageOff,
   Info,
+  Receipt,
   Printer
 } from 'lucide-react'
 
@@ -598,6 +599,13 @@ function ReportActions({ result, date }) {
 
         : [t.noDamageTitle]),
 
+      ...(result.total_min_sar != null
+        ? [
+            '',
+            `${t.costTotal}: ${t.costRange(num(result.total_min_sar), num(result.total_max_sar))}`
+          ]
+        : []),
+
       '',
 
       t.areaDisclaimer,
@@ -715,6 +723,152 @@ function NoReport() {
 
 
 // Main results page.
+// Repair cost estimate: one row per damaged part, with a total.
+function CostEstimate({ result }) {
+
+  const { t, num } = useLang()
+
+  const costs = result.costs ?? []
+
+  if (costs.length === 0) return null
+
+  const money = (a, b) => t.costRange(num(a), num(b))
+
+  const unpriced = costs.filter((c) => c.min_sar == null).length
+
+  const sources = [
+    ...new Map(
+      costs
+        .flatMap((c) => c.sources ?? [])
+        .map((s) => ({ ...s, source: s.source.replace(/^Derived from /, '') }))
+        .map((s) => [s.source, s])
+    ).values()
+  ]
+
+  return (
+
+    <section
+      className="field px-0 pb-0 pt-8 lg:col-start-2"
+      aria-labelledby="cost-caption"
+    >
+
+      <span
+        id="cost-caption"
+        className="caption"
+      >
+        {t.costCaption}
+      </span>
+
+      <ul className="divide-y divide-rule border-t border-rule">
+
+        {costs.map((c) => (
+
+          <li
+            key={c.part_id}
+            className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-3 py-3"
+          >
+
+            <div>
+
+              <p className="font-semibold">
+                {findingSentence(t, { type: c.damage_type, part: c.part })}
+                {c.needs_inspection && (
+                  <span className="ms-2 text-xs font-medium text-mark-ink">
+                    [{t.costCheck}]
+                  </span>
+                )}
+              </p>
+
+              <p className="text-sm text-ink-2">
+                {t.costSeverity[c.severity] ?? c.severity}
+                {' · '}
+                {t.costAction[c.action] ?? c.action}
+                {' · '}
+                {t.costDamaged(num(c.damaged_percent))}
+              </p>
+
+            </div>
+
+            <p className="font-semibold tabular-nums">
+              {c.min_sar != null
+                ? money(c.min_sar, c.max_sar)
+                : t.costNoPrice}
+            </p>
+
+          </li>
+
+        ))}
+
+      </ul>
+
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 border-t border-rule px-3 py-3">
+
+        <p className="flex items-center gap-2 text-lg font-semibold">
+          <Receipt
+            className="size-5"
+            strokeWidth={1.75}
+            aria-hidden="true"
+          />
+          {t.costTotal}
+        </p>
+
+        <p className="text-lg font-semibold tabular-nums">
+          {result.total_min_sar != null
+            ? money(result.total_min_sar, result.total_max_sar)
+            : t.costNoPrice}
+        </p>
+
+      </div>
+
+      {unpriced > 0 && (
+        <p className="px-3 pb-2 text-sm text-ink-2">
+          {t.costNotInTotal(num(unpriced))}
+        </p>
+      )}
+
+      <div className="flex items-start gap-2 border-t border-rule px-3 py-3 text-xs text-ink-3">
+
+        <Info
+          className="size-4 shrink-0"
+          strokeWidth={1.75}
+          aria-hidden="true"
+        />
+
+        <p>
+          {t.costDisclaimer}
+          {sources.length > 0 && (
+            <>
+              {' '}
+              {t.costSources}:{' '}
+              {sources.map((s, i) => (
+                <span key={s.source}>
+                  {i > 0 && ', '}
+                  {s.url
+                    ? (
+                      <a
+                        href={s.source === 'Speero' ? 'https://speero.net/' : s.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="underline"
+                      >
+                        {s.source}
+                      </a>
+                    )
+                    : s.source}
+                </span>
+              ))}
+            </>
+          )}
+        </p>
+
+      </div>
+
+    </section>
+
+  )
+}
+
+
 export default function Results({ report }) {
 
   const { t, num, lang } = useLang()
@@ -1082,6 +1236,10 @@ export default function Results({ report }) {
             </div>
 
           )}
+
+
+          {/* Repair cost estimate */}
+          <CostEstimate result={result} />
 
 
           {/* Backend warnings */}

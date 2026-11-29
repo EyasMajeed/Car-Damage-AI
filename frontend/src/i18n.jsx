@@ -24,7 +24,7 @@ const strings = {
     stepReport: 'Your report',
     stepReportText: 'What is damaged, where, how sure the AI is, and how much of the photo it covers.',
     privacy: 'Photos are deleted from the server after 10 minutes.',
-    disclaimer: 'This is an AI estimate, not an insurance assessment. Repair costs are not estimated.',
+    disclaimer: 'This is an AI estimate, not an insurance assessment or a workshop quote.',
 
     // Upload
     uploadTitle: 'New report',
@@ -122,6 +122,20 @@ const strings = {
     summaryParts: (n) => `${n} ${String(n) === '1' ? 'part' : 'parts'} affected`,
     summaryChecks: (n) => `${n} to check by a person`,
 
+    // Repair cost
+    costCaption: 'Estimated repair cost',
+    costTotal: 'Estimated total',
+    costRange: (a, b) => (a === b ? `${a} SAR` : `${a} to ${b} SAR`),
+    costNoPrice: 'No price available',
+    costNotInTotal: (n) => `${n} ${String(n) === '1' ? 'part is' : 'parts are'} not priced and not in the total.`,
+    costSeverity: { minor: 'Minor', moderate: 'Moderate', severe: 'Severe' },
+    costAction: { repair: 'Repair', replace: 'Replace', 'no price available': 'Needs a workshop quote' },
+    costDamaged: (p) => `${p}% of the part damaged`,
+    costSources: 'Sources',
+    costDisclaimer:
+      'Price ranges come from Saudi workshop and parts prices (Sama Car Center, Repair2Care, Speero, KafaratPlus) for four common sedans. The car model is not identified, so the range is wide. Fitting labour for lamps and glass is not included.',
+    costCheck: 'Check',
+
     // Errors
     errors: {
       invalid_file_type: 'This file type is not supported. Use a JPG or PNG photo.',
@@ -188,7 +202,7 @@ const strings = {
     stepReport: 'تقريرك',
     stepReportText: 'ما المتضرر، وأين، ومدى ثقة الذكاء الاصطناعي، وكم يغطي من الصورة.',
     privacy: 'تُحذف الصور من الخادم بعد 10 دقائق.',
-    disclaimer: 'هذا تقدير من الذكاء الاصطناعي وليس تقييمًا تأمينيًا. لا يتم تقدير تكلفة الإصلاح.',
+    disclaimer: 'هذا تقدير من الذكاء الاصطناعي وليس تقييمًا تأمينيًا ولا عرض سعر من ورشة.',
 
     uploadTitle: 'تقرير جديد',
     uploadLead: 'أضف صورة واحدة للمنطقة المتضررة.',
@@ -283,6 +297,20 @@ const strings = {
     findingsCaption: 'الملاحظات',
     summaryParts: (n) => `عدد الأجزاء المتضررة: ${n}`,
     summaryChecks: (n) => `تحتاج فحصًا بشريًا: ${n}`,
+
+    // تكلفة الإصلاح
+    costCaption: 'تكلفة الإصلاح التقديرية',
+    costTotal: 'الإجمالي التقديري',
+    costRange: (a, b) => (a === b ? `${a} ريال` : `من ${a} إلى ${b} ريال`),
+    costNoPrice: 'لا يوجد سعر متاح',
+    costNotInTotal: (n) => `أجزاء بدون سعر وغير محسوبة في الإجمالي: ${n}`,
+    costSeverity: { minor: 'بسيط', moderate: 'متوسط', severe: 'شديد' },
+    costAction: { repair: 'إصلاح', replace: 'استبدال', 'no price available': 'يحتاج عرض سعر من ورشة' },
+    costDamaged: (p) => `نسبة الضرر من القطعة: ${p}%`,
+    costSources: 'المصادر',
+    costDisclaimer:
+      'نطاقات الأسعار مأخوذة من أسعار ورش وقطع غيار سعودية لأربع سيارات سيدان شائعة. نوع السيارة غير محدد، لذلك النطاق واسع. أجرة تركيب الأضواء والزجاج غير محسوبة.',
+    costCheck: 'للفحص',
 
     errors: {
       invalid_file_type: 'نوع الملف غير مدعوم. استخدم صورة JPG أو PNG بدلًا منه.',
