@@ -175,7 +175,7 @@ def estimate(part, damage_type, area_percent, data_dir=DATA_DIR):
     low, high = _number(row["min_price_sar"]), _number(row["max_price_sar"])
     sources = [_row_source(row)]
 
-    if row["action"] == "replace" and group != "generic":
+    if row["action"] == "replace":
         found = _part_price_for(part_prices, part, group)
         if found is None:
             return _result(severity, "replace", low, high, sources,
