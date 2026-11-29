@@ -11,14 +11,14 @@ mirror,Toyota Camry 2020,189,624,Speero,https://speero.net/search?q=mirror&brand
 mirror,Toyota Corolla 2020,not found,706,Speero,https://speero.net/search?q=mirror&brand=toyota&model=corolla&year=2020,2026-11-28,
 mirror,Hyundai Elantra 2020,not found,not found,Speero,https://speero.net/search?q=mirror&brand=hyundai&model=elantra&year=2020,2026-11-28,
 mirror,Honda Accord 2020,323.43,not found,Speero,https://speero.net/search?q=mirror&brand=honda&model=accord&year=2020,2026-11-28,
-windshield,Toyota Camry 2020,not found,not found,Speero,https://speero.net/search?q=windshield&brand=toyota&model=camry&year=2020,2026-11-28,
-windshield,Toyota Corolla 2020,not found,not found,Speero,https://speero.net/search?q=windshield&brand=toyota&model=corolla&year=2020,2026-11-28,
-windshield,Hyundai Elantra 2020,not found,not found,Speero,https://speero.net/search?q=windshield&brand=hyundai&model=elantra&year=2020,2026-11-28,
-windshield,Honda Accord 2020,not found,not found,Speero,https://speero.net/search?q=windshield&brand=honda&model=accord&year=2020,2026-11-28,
-rear_windshield,Toyota Camry 2020,not found,not found,Speero,https://speero.net/search?q=rear+windshield&brand=toyota&model=camry&year=2020,2026-11-28,
-rear_windshield,Toyota Corolla 2020,not found,not found,Speero,https://speero.net/search?q=rear+windshield&brand=toyota&model=corolla&year=2020,2026-11-28,
-rear_windshield,Hyundai Elantra 2020,not found,not found,Speero,https://speero.net/search?q=rear+windshield&brand=hyundai&model=elantra&year=2020,2026-11-28,
-rear_windshield,Honda Accord 2020,not found,not found,Speero,https://speero.net/search?q=rear+windshield&brand=honda&model=accord&year=2020,2026-11-28,
+windshield,Toyota Camry 2020,not found,not found,Speero,https://speero.net/search?q=windshield&brand=toyota&model=camry&year=2020,2026-11-28,Speero does not sell windshields
+windshield,Toyota Corolla 2020,not found,not found,Speero,https://speero.net/search?q=windshield&brand=toyota&model=corolla&year=2020,2026-11-28,Speero does not sell windshields
+windshield,Hyundai Elantra 2020,not found,not found,Speero,https://speero.net/search?q=windshield&brand=hyundai&model=elantra&year=2020,2026-11-28,Speero does not sell windshields
+windshield,Honda Accord 2020,not found,not found,Speero,https://speero.net/search?q=windshield&brand=honda&model=accord&year=2020,2026-11-28,Speero does not sell windshields
+rear_windshield,Toyota Camry 2020,not found,not found,Speero,https://speero.net/search?q=rear+windshield&brand=toyota&model=camry&year=2020,2026-11-28,Speero does not sell windshields
+rear_windshield,Toyota Corolla 2020,not found,not found,Speero,https://speero.net/search?q=rear+windshield&brand=toyota&model=corolla&year=2020,2026-11-28,Speero does not sell windshields
+rear_windshield,Hyundai Elantra 2020,not found,not found,Speero,https://speero.net/search?q=rear+windshield&brand=hyundai&model=elantra&year=2020,2026-11-28,Speero does not sell windshields
+rear_windshield,Honda Accord 2020,not found,not found,Speero,https://speero.net/search?q=rear+windshield&brand=honda&model=accord&year=2020,2026-11-28,Speero does not sell windshields
 front_bumper,Toyota Camry 2020,192,712.5,Speero,https://speero.net/search?q=front+bumper&brand=toyota&model=camry&year=2020,2026-11-28,
 front_bumper,Toyota Corolla 2020,140,760,Speero,https://speero.net/search?q=front+bumper&brand=toyota&model=corolla&year=2020,2026-11-28,
 front_bumper,Hyundai Elantra 2020,not found,624,Speero,https://speero.net/search?q=front+bumper&brand=hyundai&model=elantra&year=2020,2026-11-28,
@@ -29,11 +29,11 @@ front_door,Hyundai Elantra 2020,not found,not found,Speero,https://speero.net/se
 front_door,Honda Accord 2020,not found,not found,Speero,https://speero.net/search?q=front+door&brand=honda&model=accord&year=2020,2026-11-28,
 hood,Toyota Camry 2020,438,1677,Speero,https://speero.net/search?q=hood&brand=toyota&model=camry&year=2020,2026-11-28,
 hood,Toyota Corolla 2020,511,1359,Speero,https://speero.net/search?q=hood&brand=toyota&model=corolla&year=2020,2026-11-28,
-hood,Hyundai Elantra 2020,1684,not found,Speero,https://speero.net/search?q=hood&brand=hyundai&model=elantra&year=2020,2026-11-28,
+hood,Hyundai Elantra 2020,1684,2368,Speero,https://speero.net/search?q=hood&brand=hyundai&model=elantra&year=2020,2026-11-29,"Checked: Korean aftermarket 1,684 and genuine 2,368 (part 66400F2500)"
 hood,Honda Accord 2020,575,not found,Speero,https://speero.net/search?q=hood&brand=honda&model=accord&year=2020,2026-11-28,
 rear_bumper,Toyota Camry 2020,218,757,Speero,https://speero.net/search?q=rear+bumper&brand=toyota&model=camry&year=2020,2026-11-28,
 rear_bumper,Toyota Corolla 2020,232,977,Speero,https://speero.net/search?q=rear+bumper&brand=toyota&model=corolla&year=2020,2026-11-28,
-rear_bumper,Hyundai Elantra 2020,not found,249,Speero,https://speero.net/search?q=rear+bumper&brand=hyundai&model=elantra&year=2020,2026-11-28,
+rear_bumper,Hyundai Elantra 2020,not found,249,Speero,https://speero.net/search?q=rear+bumper&brand=hyundai&model=elantra&year=2020,2026-11-28,Checked: genuine rear bumper cover 86611F2AA0 is listed at 249
 rear_bumper,Honda Accord 2020,462.87,919,Speero,https://speero.net/search?q=rear+bumper&brand=honda&model=accord&year=2020,2026-11-28,
 rear_door,Toyota Camry 2020,not found,1918,Speero,https://speero.net/search?q=rear+door&brand=toyota&model=camry&year=2020,2026-11-28,
 rear_door,Toyota Corolla 2020,not found,not found,Speero,https://speero.net/search?q=rear+door&brand=toyota&model=corolla&year=2020,2026-11-28,
