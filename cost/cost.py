@@ -114,8 +114,13 @@ def _no_price(severity, note):
     return _result(severity, "no price available", note=note)
 
 
-def _replace_part(part_prices, group, severity, note=""):
-    found = _part_price_range(part_prices, group)
+def _part_price_for(part_prices, part, group):
+    """Part prices for the exact model part (e.g. rear_bumper) if listed, otherwise for its group."""
+    return _part_price_range(part_prices, part) or _part_price_range(part_prices, group)
+
+
+def _replace_part(part_prices, part, group, severity, note=""):
+    found = _part_price_for(part_prices, part, group)
     if found is None:
         return _no_price(severity, f"No part price available for {group}.")
     low, high, sources = found
@@ -139,7 +144,7 @@ def estimate(part, damage_type, area_percent, data_dir=DATA_DIR):
         return _no_price(severity, f"{part} is not priced.")
 
     if damage_type in ALWAYS_REPLACED:
-        return _replace_part(part_prices, group, severity)
+        return _replace_part(part_prices, part, group, severity)
 
     if damage_type == "tire_flat":
         row = _find_price(prices, "wheel", "tire_flat", "any")
@@ -154,7 +159,7 @@ def estimate(part, damage_type, area_percent, data_dir=DATA_DIR):
             if row is not None:
                 return _result(severity, "repair", _number(row["min_price_sar"]),
                                _number(row["max_price_sar"]), [_row_source(row)], row["notes"])
-        return _replace_part(part_prices, group, severity)
+        return _replace_part(part_prices, part, group, severity)
 
     if damage_type not in BODY_DAMAGE:
         return _no_price(severity, f"Unknown damage type: {damage_type}.")
@@ -171,7 +176,7 @@ def estimate(part, damage_type, area_percent, data_dir=DATA_DIR):
     sources = [_row_source(row)]
 
     if row["action"] == "replace" and group != "generic":
-        found = _part_price_range(part_prices, group)
+        found = _part_price_for(part_prices, part, group)
         if found is None:
             return _result(severity, "replace", low, high, sources,
                            note + "Labour only, the part price is not available yet.")

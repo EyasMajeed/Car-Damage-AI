@@ -18,6 +18,7 @@ def data_dir(tmp_path):
         w.writerow(["headlight", "Toyota Camry 2020", "715", "3,033", "Speero", "u1", "", ""])
         w.writerow(["headlight", "Hyundai Elantra 2020", "500", "2,000", "Speero", "u2", "", ""])
         w.writerow(["bumper", "Toyota Camry 2020", "300", "1,200", "Speero", "u3", "", ""])
+        w.writerow(["rear_bumper", "Toyota Camry 2020", "200", "900", "Speero", "u4", "", ""])
         w.writerow(["windshield", "Toyota Camry 2020", "not found", "", "Speero", "", "", ""])
     cost._load.cache_clear()
     yield str(tmp_path)
@@ -41,9 +42,14 @@ def test_moderate_scratch_on_rear_door(data_dir):
 
 
 def test_severe_damage_adds_labour_and_part(data_dir):
-    r = cost.estimate("rear_bumper", "dent", 70, data_dir)
+    r = cost.estimate("front_bumper", "dent", 70, data_dir)
     assert r["action"] == "replace"
     assert (r["min_sar"], r["max_sar"]) == (700 + 300, 700 + 1200)
+
+
+def test_rear_bumper_uses_its_own_part_price(data_dir):
+    r = cost.estimate("rear_bumper", "dent", 70, data_dir)
+    assert (r["min_sar"], r["max_sar"]) == (700 + 200, 700 + 900)
 
 
 def test_severe_damage_without_part_price_is_labour_only(data_dir):
