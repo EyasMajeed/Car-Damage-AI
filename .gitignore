@@ -13,6 +13,8 @@ dataset/
 
 # Model weights
 *.pt
+!AI/models/damage/best.pt
+!AI/models/car_parts/best.pt
 
 # OS / editor
 .DS_Store

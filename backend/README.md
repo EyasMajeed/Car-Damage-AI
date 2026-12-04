@@ -3,8 +3,9 @@
 REST API for the car damage analysis capstone. It receives a car photo, runs damage
 detection, and returns the damages found plus an annotated image.
 
-> **Status:** the AI part returns **sample data** for now (see
-> [Connecting the real AI model](#connecting-the-real-ai-model)).
+> **Status:** connected to the real damage and car parts models (`AI/ai_inference.py`)
+> and to the cost module (`cost/`). Each response also includes `costs`,
+> `total_min_sar` and `total_max_sar`.
 
 ## Requirements
 
@@ -152,13 +153,13 @@ Uploaded and annotated images are stored only in a temporary folder, never in a
 database or the repo. A background task deletes every file older than 10 minutes
 (checked every minute). After that, `/api/results/{id}/image` returns 404.
 
-## Connecting the real AI model
+## How the AI and cost are connected
 
-Everything AI-related goes through one function, `run_inference(image)` in
-`services/ai_service.py`. The comment above it describes the expected input
-(a `PIL.Image`) and output (a list of detections with `type`, `part`, `confidence`,
-`area_percent` and `box`). To switch from sample data, make it call
-`AI/ai_inference.py`. The routes, confidence rule and annotation need no changes.
+`services/ai_service.py` calls `run_inference(image)` from `AI/ai_inference.py`,
+which runs both models and matches each damage to the parts it overlaps. The
+service then applies the confidence rule, draws the annotated image, and prices
+each damaged part once with `estimate()` from `cost/cost.py`, using the damaged
+share of the part (`unique_affected_percent`).
 
 ## Tests
 
