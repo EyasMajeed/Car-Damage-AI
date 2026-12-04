@@ -1,1 +1,6 @@
-# AI Python dependencies (PyTorch, Ultralytics, etc.).
+# AI Python dependencies
+ultralytics
+torch
+opencv-python
+numpy
+pillow
